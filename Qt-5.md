@@ -20,4 +20,4 @@ The `Dockerfile` should:
 - [x] install qt5
 - [ ] clone and install `qml-material`
 - [ ] use the local checked-out repository (data sharing? TODO)
-- [ ] run `qmlscene main.qml` (See [this SO post](http://stackoverflow.com/questions/24095968/docker-for-gui-based-environments) about running GUI environments in docker).
+- [ ] run `qmlscene main.qml` (See [this SO post](http://stackoverflow.com/questions/24095968/docker-for-gui-based-environments) about running GUI environments in docker, and also [this post](http://fabiorehm.com/blog/2014/09/11/running-gui-apps-with-docker/)).
