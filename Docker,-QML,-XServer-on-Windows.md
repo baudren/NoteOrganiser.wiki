@@ -20,6 +20,39 @@ on the Client an X-Server needs to be installed, for example `XMing`
 choco install xming
 ~~~
 
-### forwarding the X-Server from the docker-container
+### forwarding the X-Server from the docker-container - Basic proof of concept
 
 I'll first try out [this](http://fabiorehm.com/blog/2014/09/11/running-gui-apps-with-docker/) idea to share the X11 socket directly
+
+when starting XMing, I need the `-ac` argument to disable the access control check. Maybe I should try another X-Server later.
+
+- create a new folder
+- create a `Dockerfile`:
+
+~~~
+FROM ubuntu:14.04
+
+RUN apt-get update && apt-get install -y firefox
+
+# Replace 1000 with your user / group id
+RUN export uid=1000 gid=1000 && \
+    mkdir -p /home/developer && \
+    echo "developer:x:${uid}:${gid}:Developer,,,:/home/developer:/bin/bash" >> /etc/passwd && \
+    echo "developer:x:${uid}:" >> /etc/group && \
+    echo "developer ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/developer && \
+    chmod 0440 /etc/sudoers.d/developer && \
+    chown ${uid}:${gid} -R /home/developer
+
+USER developer
+ENV HOME /home/developer
+CMD /usr/bin/firefox
+~~~
+
+- run `docker build -t firefox .`
+- start the local X-Server: `xming -ac`
+- run `docker run -ti -e DISPLAY=<Local IP>:<Display> firefox`  
+    *Display should be `0.0` if XMing isn't started with an extra display-argument*
+
+### using qml over ssh and a shared X-Server
+
+I'm on it! 
