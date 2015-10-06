@@ -51,7 +51,9 @@ CMD /usr/bin/firefox
 - run `docker build -t firefox .`
 - start the local X-Server: `xming -ac`
 - run `docker run -ti -e DISPLAY=<Local IP>:<Display> firefox`  
-    *Display should be `0.0` if XMing isn't started with an extra display-argument*
+    *Display should be `0.0` if XMing isn't started with an extra display-argument*  
+    *You can move this to a variable to mirror the *nix behaviour: `$DISPLAY="192.168.0.4:0"`*
+    *then run `docker run -ti -e DISPLAY=$DISPLAY firefox`*  
 
 ### using qml over ssh and a shared X-Server
 
