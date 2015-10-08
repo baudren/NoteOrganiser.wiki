@@ -25,7 +25,7 @@ when starting XMing, I need the `-ac` argument to disable the access control che
 example command for XMing:
 
 ~~~
-XMing -ac -multiwindow -clopboard
+XMing -ac -multiwindow -clipboard
 ~~~
 
 ### forwarding the X-Server from the docker-container - Basic proof of concept
