@@ -20,11 +20,17 @@ on the Client an X-Server needs to be installed, for example `XMing`
 choco install xming
 ~~~
 
+when starting XMing, I need the `-ac` argument to disable the access control check. Maybe I should try another X-Server later.
+
+example command for XMing:
+
+~~~
+XMing -ac -multiwindow -clopboard
+~~~
+
 ### forwarding the X-Server from the docker-container - Basic proof of concept
 
 I'll first try out [this](http://fabiorehm.com/blog/2014/09/11/running-gui-apps-with-docker/) idea to share the X11 socket directly
-
-when starting XMing, I need the `-ac` argument to disable the access control check. Maybe I should try another X-Server later.
 
 - create a new folder
 - create a `Dockerfile`:
