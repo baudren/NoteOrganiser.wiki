@@ -64,3 +64,13 @@ CMD /usr/bin/firefox
 ### using qml over ssh and a shared X-Server
 
 With the X-Server configurations shown above using qmlscene works in general. A working example is `qml-material/styles_demo/main.qml`
+
+there are some errors and warnings in the log, but the Output in the X-Server works fine.
+
+~~~
+root@a3ca55226cd4:/usr/src/qml-material/styles_demo# qmlscene main.qml
+failed to get the current screen resources
+WARNING: Application calling GLX 1.3 function "glXCreatePbuffer" when GLX 1.3 is not supported!  This is an application bug! process 35: D-Bus library appears to be incorrectly set up; failed to read machine uuid: Failed to open "/etc/machine-id": No such file or directory
+See the manual page for dbus-uuidgen to correct this issue.
+QXcbConnection: XCB error: 170 (Unknown), sequence: 161, resource id: 90, major code: 146 (Unknown), minor code: 20
+~~~
