@@ -63,4 +63,4 @@ CMD /usr/bin/firefox
 
 ### using qml over ssh and a shared X-Server
 
-I'm on it! 
+With the X-Server configurations shown above using qmlscene works in general. A working example is `qml-material/styles_demo/main.qml`
