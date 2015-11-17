@@ -4,7 +4,7 @@ Problems and hopefully solutions to run our app on windows
 
 a provider is needed. Standard is Virtual box, possible is also Hyper-V
 
-environment variables for the active docker machine are needed (`docker-machine env` doesn't work with `cmd` or `powershell`, but shows the right values for the variables)
+environment variables for the active docker machine are needed (`docker-machine env` can be used with the `--shell` parameter for cmd or powershell)
 
 ### Vagrant
 
